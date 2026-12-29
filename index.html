@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Detective Hutch: Cryptograms — Solve the Code, Crack the Case</title>
-<meta name="description" content="Crack coded messages to uncover a murder case. Over 1,000 cryptogram puzzles with crosswords and word searches. Free on iPhone and Android — plus the Detective Hutch puzzle books on Amazon.">
-<link rel="canonical" href="https://publicationsholiday-design.github.io/detective-hutch-site/">
+<title>Detective Hutch: Mystery Books, Puzzle Books and the Cryptograms App</title>
+<meta name="description" content="The home of Detective Hutch: mystery novels and short stories by Jimmy S, murder mystery puzzle books, and the free Cryptograms app for iPhone and Android.">
+<link rel="canonical" href="https://planmytravelapp.com/detective-hutch-site/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Detective Hutch: Cryptograms">
 <meta property="og:description" content="Every clue is written in code. Crack the cipher, read the case, name the killer.">
-<meta property="og:image" content="https://publicationsholiday-design.github.io/detective-hutch-site/assets/hero-feature.jpg">
+<meta property="og:image" content="https://planmytravelapp.com/detective-hutch-site/assets/hero-feature.jpg">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,10 +107,61 @@
   .signoff p{font-family:var(--mono);font-size:.72rem;letter-spacing:.09em;color:var(--muted);line-height:1.95}
   .signoff a{color:var(--gold-deep);text-decoration:none;border-bottom:1px solid var(--gold)}
   .signoff a:hover{color:var(--blood)}
-  @media (prefers-reduced-motion:reduce){.book,.book:hover,.sib,.sib:hover,.store,.store:hover,.storebtn,.storebtn:hover,.explore,.explore:hover{transform:none;transition:none}.tagline .ch,.decode-note{transition:none}}
+  /* top bar */
+  html{scroll-behavior:smooth;scroll-padding-top:4.6rem}
+  .bar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:3px solid var(--blood)}
+  .bar-in{max-width:1000px;margin:0 auto;padding:.7rem clamp(1rem,5vw,2rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem 1.5rem}
+  .brand{font-family:var(--display);font-weight:700;font-size:1.15rem;color:#F4C64E;text-decoration:none}
+  .bar-links{display:flex;flex-wrap:wrap;gap:.2rem 1.15rem}
+  .bar-links a{font-size:.86rem;color:var(--paper);text-decoration:none;padding:.25rem 0;border-bottom:2px solid transparent}
+  .bar-links a:hover{border-bottom-color:#F4C64E}
+  .bar a:focus-visible,.buy a:focus-visible,.release .all a:focus-visible,.story a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  /* new release */
+  .release{display:grid;grid-template-columns:minmax(0,270px) 1fr;gap:clamp(1.4rem,4vw,2.6rem);align-items:center;background:var(--paper);border:1px solid var(--paper-line);border-top:4px solid var(--blood);border-radius:4px;padding:clamp(1.2rem,3.5vw,2.2rem);box-shadow:0 14px 30px rgba(36,28,27,.16)}
+  .release img{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 14px 28px rgba(36,28,27,.35)}
+  .rel-label{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--blood)}
+  .release h2{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.08;margin:.15rem 0 .8rem}
+  .release p{font-size:.96rem;line-height:1.65;color:var(--muted)}
+  .release .rel-label{color:var(--blood)}
+  .release .note{font-family:var(--mono);color:var(--ink-text);margin:.9rem 0 0;padding-left:.9rem;border-left:3px solid var(--blood)}
+  .release .all{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1rem}
+  .release .all a,.story .more{font-size:.88rem;color:var(--gold-deep)}
+  .story .more{display:inline-block;margin-top:.55rem;font-size:.84rem}
+  .story h3 a{color:inherit;text-decoration:none}.story h3 a:hover{color:var(--blood);text-decoration:underline}
+  @media (max-width:640px){.release{grid-template-columns:1fr}.release img{max-width:210px;margin:0 auto}}
+  /* buy links by format */
+  .buy{margin-top:.95rem;display:grid;gap:.45rem}
+  .buy div{display:flex;align-items:baseline;gap:.6rem}
+  .buy dt{flex:0 0 3.1rem;font-size:.78rem;font-weight:500;color:var(--muted)}
+  .buy dd{display:flex;flex-wrap:wrap;gap:.35rem}
+  .buy a{font-size:.8rem;font-weight:500;text-decoration:none;color:var(--ink-text);background:var(--base-2);border:1px solid var(--gold);border-radius:3px;padding:.32rem .6rem;transition:background .2s,color .2s}
+  .buy .soon{font-size:.8rem;color:var(--muted);border:1px dashed var(--muted);border-radius:3px;padding:.32rem .6rem}
+  .buy a:hover{background:var(--blood);border-color:var(--blood);color:#fff}
+  /* story books */
+  .stories{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2rem}
+  @media (max-width:820px){.stories{grid-template-columns:1fr}}
+  .story{display:grid;grid-template-columns:minmax(0,38%) 1fr;gap:1.1rem;align-items:start;background:var(--paper);border:1px solid var(--paper-line);border-radius:5px;padding:1.1rem;box-shadow:0 8px 20px rgba(36,28,27,.12)}
+  .story img{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 8px 18px rgba(36,28,27,.28)}
+  .story .tag{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--blood)}
+  .story h3{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.2;margin:.1rem 0 .2rem}
+  .story p{font-size:.86rem;line-height:1.55;color:var(--muted)}
+  .story .kind{color:var(--gold-deep);font-weight:500;margin-bottom:.45rem}
+  .story .buy{grid-column:1/-1;margin-top:0;padding-top:.9rem;border-top:1px solid var(--paper-line)}
+  @media (max-width:640px){html{scroll-padding-top:1rem}.bar{position:static}.bar-links{gap:.1rem .95rem}.bar-links a{font-size:.82rem}}
+  .meet{margin-top:1.4rem;background:var(--panel);color:var(--paper);border-radius:4px;padding:1.8rem clamp(1.35rem,4vw,2.25rem);box-shadow:0 14px 30px rgba(36,28,27,.28)}
+  .meet h3{font-family:var(--display);font-weight:700;font-size:1.4rem;color:#F4C64E;margin-bottom:.5rem}
+  .meet p{font-size:.95rem;line-height:1.65;color:rgba(251,247,236,.85);max-width:46rem;margin-bottom:1.2rem}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.book,.book:hover,.sib,.sib:hover,.store,.store:hover,.storebtn,.storebtn:hover,.explore,.explore:hover{transform:none;transition:none}.tagline .ch,.decode-note{transition:none}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BookSeries", "name": "Detective Hutch Mysteries", "author": {"@type": "Person", "name": "Jimmy S"}, "url": "https://planmytravelapp.com/detective-hutch-site/#mysteries", "hasPart": [{"@type": "Book", "position": 1, "name": "Detective Hutch’s Most Puzzling Cases", "author": {"@type": "Person", "name": "Jimmy S"}, "image": "https://planmytravelapp.com/detective-hutch-site/assets/story-1.jpg", "url": "https://planmytravelapp.com/detective-hutch-site/most-puzzling-cases.html"}, {"@type": "Book", "position": 2, "name": "Detective Hutch’s Most Suspenseful Cases", "author": {"@type": "Person", "name": "Jimmy S"}, "image": "https://planmytravelapp.com/detective-hutch-site/assets/story-2.jpg", "url": "https://planmytravelapp.com/detective-hutch-site/most-suspenseful-cases.html"}, {"@type": "Book", "position": 3, "name": "The Lost Detective", "author": {"@type": "Person", "name": "Jimmy S"}, "image": "https://planmytravelapp.com/detective-hutch-site/assets/story-3.jpg", "url": "https://planmytravelapp.com/detective-hutch-site/the-lost-detective.html"}, {"@type": "Book", "position": 4, "name": "Dark Water Rising", "author": {"@type": "Person", "name": "Jimmy S"}, "image": "https://planmytravelapp.com/detective-hutch-site/assets/story-4.jpg", "url": "https://planmytravelapp.com/detective-hutch-site/dark-water-rising.html"}]}</script>
 </head>
-<body>
+<body id="top">
+<nav class="bar" aria-label="Main">
+  <div class="bar-in">
+    <a class="brand" href="#top">Detective Hutch</a>
+    <div class="bar-links"><a href="#new">New book</a><a href="#mysteries">Mysteries</a><a href="#books">Puzzle books</a><a href="#app">The app</a><a href="#hutch">Meet Hutch</a></div>
+  </div>
+</nav>
 <main class="sheet">
   <header>
     <div class="rule" aria-hidden="true"></div>
@@ -125,7 +176,21 @@
     </div>
   </header>
 
-  <section class="sec" aria-labelledby="s-look">
+  <section class="sec" id="new" aria-labelledby="s-new">
+    <div class="release">
+      <img src="assets/story-3.jpg" width="500" height="750" alt="The Lost Detective book cover.">
+      <div>
+        <p class="rel-label">In stores now</p>
+        <h2 id="s-new">The Lost Detective</h2>
+        <p>Eight years ago, three college women vanished from Trolands State University. No bodies, no witnesses, no answers. Now a young woman&#8217;s car turns up two blocks from police headquarters, with an unfinished note to Detective Hutch under the seat.</p>
+        <p class="note">&#8220;The man from Elise&#8217;s case is back. He&#8217;s calling himself...&#8221;</p>
+        <dl class="buy"><div><dt>Ebook</dt><dd><a href="https://www.amazon.com/dp/B0HXDJVPSZ" target="_blank" rel="noopener" aria-label="The Lost Detective: Kindle ebook on Amazon">Kindle</a><a href="https://play.google.com/store/books/details?id=kTtAEgAAQBAJ" target="_blank" rel="noopener" aria-label="The Lost Detective: ebook on Google Play">Google Play</a><a href="https://books.apple.com/us/book/id6848194007" target="_blank" rel="noopener" aria-label="The Lost Detective: ebook on Apple Books">Apple Books</a></dd></div><div><dt>Print</dt><dd><a href="https://www.amazon.com/dp/B0HY5555ZY" target="_blank" rel="noopener" aria-label="The Lost Detective: paperback on Amazon">Paperback</a><a href="https://www.amazon.com/dp/B0HY3RZBDB" target="_blank" rel="noopener" aria-label="The Lost Detective: hardcover on Amazon">Hardcover</a></dd></div><div><dt>Audio</dt><dd><a href="https://play.google.com/store/audiobooks/details?id=AQAAAECminjKzM" target="_blank" rel="noopener" aria-label="The Lost Detective: audiobook on Google Play">Google Play</a></dd></div></dl>
+        <p class="all"><a href="the-lost-detective.html">Read the opening</a> <a href="#mysteries">See all four mysteries</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="app" aria-labelledby="s-look">
     <p class="sec-label">From the case file</p>
     <h2 class="sec-title" id="s-look">A desk, a code, and a body</h2>
     <div class="shots">
@@ -149,52 +214,93 @@
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="s-books">
+  <section class="sec" id="mysteries" aria-labelledby="s-myst">
+    <p class="sec-label">Read the cases</p>
+    <h2 class="sec-title" id="s-myst">The Detective Hutch Mysteries</h2>
+    <p class="sec-sub">Two story collections and two novels by Jimmy S, listed in series order.</p>
+    <div class="stories">
+      <article class="story" id="book-1">
+        <img src="assets/story-1.jpg" width="500" height="750" loading="lazy" alt="Detective Hutch’s Most Puzzling Cases book cover.">
+        <div class="story-body"><span class="tag">Book 1</span><h3><a href="most-puzzling-cases.html">Detective Hutch&#8217;s Most Puzzling Cases</a></h3><p class="kind">Eight short stories</p>
+        <p>A dry patch of pavement on a rainy night. A bar clock running fifteen minutes fast. Eight fair-play cases, with every clue in plain sight.</p>
+        <a class="more" href="most-puzzling-cases.html" aria-label="Read the opening of Detective Hutch’s Most Puzzling Cases">Read the opening</a></div>
+        <dl class="buy"><div><dt>Ebook</dt><dd><a href="https://www.amazon.com/dp/B0DT9V21TL" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Puzzling Cases: Kindle ebook on Amazon">Kindle</a><a href="https://play.google.com/store/books/details?id=R2s_EQAAQBAJ" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Puzzling Cases: ebook on Google Play">Google Play</a><a href="https://books.apple.com/us/book/id6848190967" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Puzzling Cases: ebook on Apple Books">Apple Books</a></dd></div><div><dt>Print</dt><dd><a href="https://www.amazon.com/dp/B0DTDHBH5C" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Puzzling Cases: paperback on Amazon">Paperback</a></dd></div><div><dt>Audio</dt><dd><a href="https://play.google.com/store/audiobooks/details?id=AQAAAEAKYnoiYM" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Puzzling Cases: audiobook on Google Play">Google Play</a></dd></div></dl>
+      </article>
+      <article class="story" id="book-2">
+        <img src="assets/story-2.jpg" width="500" height="750" loading="lazy" alt="Detective Hutch’s Most Suspenseful Cases book cover.">
+        <div class="story-body"><span class="tag">Book 2</span><h3><a href="most-suspenseful-cases.html">Detective Hutch&#8217;s Most Suspenseful Cases</a></h3><p class="kind">Ten short stories</p>
+        <p>A killing at a crowded pool party that forty people somehow missed. A couple dead behind a chained door. Ten more secrets from the city&#8217;s richest streets.</p>
+        <a class="more" href="most-suspenseful-cases.html" aria-label="Read the opening of Detective Hutch’s Most Suspenseful Cases">Read the opening</a></div>
+        <dl class="buy"><div><dt>Ebook</dt><dd><a href="https://www.amazon.com/dp/B0DTQW49DD" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Suspenseful Cases: Kindle ebook on Amazon">Kindle</a><a href="https://play.google.com/store/books/details?id=LbRAEQAAQBAJ" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Suspenseful Cases: ebook on Google Play">Google Play</a><a href="https://books.apple.com/us/book/id6848192647" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Suspenseful Cases: ebook on Apple Books">Apple Books</a></dd></div><div><dt>Print</dt><dd><a href="https://www.amazon.com/dp/B0DTR5LJZR" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Suspenseful Cases: paperback on Amazon">Paperback</a></dd></div><div><dt>Audio</dt><dd><a href="https://play.google.com/store/audiobooks/details?id=AQAAAEAKKktqUM" target="_blank" rel="noopener" aria-label="Detective Hutch’s Most Suspenseful Cases: audiobook on Google Play">Google Play</a></dd></div></dl>
+      </article>
+      <article class="story" id="book-3">
+        <img src="assets/story-3.jpg" width="500" height="750" loading="lazy" alt="The Lost Detective book cover.">
+        <div class="story-body"><span class="tag">Book 3</span><h3><a href="the-lost-detective.html">The Lost Detective</a></h3><p class="kind">The first Hutch novel</p>
+        <p>Three college women vanished eight years ago. Now a fourth is gone, and the note under her car seat is addressed to Hutch.</p>
+        <a class="more" href="the-lost-detective.html" aria-label="Read the opening of The Lost Detective">Read the opening</a></div>
+        <dl class="buy"><div><dt>Ebook</dt><dd><a href="https://www.amazon.com/dp/B0HXDJVPSZ" target="_blank" rel="noopener" aria-label="The Lost Detective: Kindle ebook on Amazon">Kindle</a><a href="https://play.google.com/store/books/details?id=kTtAEgAAQBAJ" target="_blank" rel="noopener" aria-label="The Lost Detective: ebook on Google Play">Google Play</a><a href="https://books.apple.com/us/book/id6848194007" target="_blank" rel="noopener" aria-label="The Lost Detective: ebook on Apple Books">Apple Books</a></dd></div><div><dt>Print</dt><dd><a href="https://www.amazon.com/dp/B0HY5555ZY" target="_blank" rel="noopener" aria-label="The Lost Detective: paperback on Amazon">Paperback</a><a href="https://www.amazon.com/dp/B0HY3RZBDB" target="_blank" rel="noopener" aria-label="The Lost Detective: hardcover on Amazon">Hardcover</a></dd></div><div><dt>Audio</dt><dd><a href="https://play.google.com/store/audiobooks/details?id=AQAAAECminjKzM" target="_blank" rel="noopener" aria-label="The Lost Detective: audiobook on Google Play">Google Play</a></dd></div></dl>
+      </article>
+      <article class="story" id="book-4">
+        <img src="assets/story-4.jpg" width="500" height="750" loading="lazy" alt="Dark Water Rising book cover.">
+        <div class="story-body"><span class="tag">Book 4</span><h3><a href="dark-water-rising.html">Dark Water Rising</a></h3><p class="kind">A Hutch novel</p>
+        <p>Four storm deaths, two hurricanes, the same handwriting on every door. Hutch has five days before the next one makes landfall.</p>
+        <a class="more" href="dark-water-rising.html" aria-label="Read the opening of Dark Water Rising">Read the opening</a></div>
+        <dl class="buy"><div><dt>Ebook</dt><dd><a href="https://play.google.com/store/books/details?id=VoBBEgAAQBAJ" target="_blank" rel="noopener" aria-label="Dark Water Rising: ebook on Google Play">Google Play</a><a href="https://books.apple.com/us/book/id6849215742" target="_blank" rel="noopener" aria-label="Dark Water Rising: ebook on Apple Books">Apple Books</a><span class="soon">Kindle coming soon</span></dd></div><div><dt>Print</dt><dd><span class="soon">Paperback coming soon</span></dd></div><div><dt>Audio</dt><dd><a href="https://play.google.com/store/audiobooks/details?id=AQAAAECmrgLutM" target="_blank" rel="noopener" aria-label="Dark Water Rising: audiobook on Google Play">Google Play</a></dd></div></dl>
+      </article>
+    </div>
+    <div class="meet" id="hutch">
+      <h3>Meet Detective Hutch</h3>
+      <p>James Hutch works homicide in Trolands City, Florida, a postcard town of palm trees and theme-park fireworks with plenty the postcards leave out. He is a man of few words and dry humor, never without a battered notebook and a cup of very bad coffee, and he notices what other people miss. His partner, Nisha Rao, is the calm, precise one.</p>
+      <a class="storebtn" href="https://www.amazon.com/stores/JIMMY-S/author/B0DSVRCYC9">Jimmy S on Amazon <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="sec" id="books" aria-labelledby="s-books">
     <p class="sec-label">Solve them on paper too</p>
     <h2 class="sec-title" id="s-books">The Detective Hutch puzzle books</h2>
     <p class="sec-sub">The same cases in print — rhymed riddles, ciphers and bonus word searches to solve with a pencil. Two of them are the app's cases you can hold in your hand.</p>
     <div class="storecard">
-      <div class="txt"><h3>The complete case library</h3><p>Every Detective Hutch mystery book in one place on Amazon.</p></div>
-      <a class="storebtn" href="https://www.amazon.com/stores/author/B0F28R1F5G/allbooks?tag=cookbook090e-21">Browse all books <span class="arr" aria-hidden="true">→</span></a>
+      <div class="txt"><h3>All the puzzle books</h3><p>The Detective Hutch puzzle paperbacks, together on Amazon.</p></div>
+      <a class="storebtn" href="https://www.amazon.com/stores/author/B0F28R1F5G/allbooks">Browse all books <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="books">
-      <a class="book" href="https://www.amazon.com/Castles-Shadow-Detective-Coloring-Crossword/dp/B0FLWDW7VV?tag=cookbook090e-21">
+      <a class="book" href="https://www.amazon.com/Castles-Shadow-Detective-Coloring-Crossword/dp/B0FLWDW7VV">
         <img class="book-cover" src="assets/book-castle.jpg" width="500" height="895" loading="lazy" alt="The Castle's Shadow puzzle book cover.">
         <div class="book-body"><span class="tag app">Case 4 in the app</span><h4>The Castle's Shadow</h4>
         <p>Roland Vance is dead at Blackthorn Castle, and ten suspects have something to hide. Bonus mazes and coloring pages.</p>
-        <span class="go">On Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
+        <span class="go">Paperback on Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
 
-      <a class="book" href="https://www.amazon.com/Detective-Hutchs-Springtime-Killer-Case/dp/B0GLGT3M3Y?tag=cookbook090e-21">
+      <a class="book" href="https://www.amazon.com/Detective-Hutchs-Springtime-Killer-Case/dp/B0GLGT3M3Y">
         <img class="book-cover" src="assets/book-springtime.jpg" width="500" height="895" loading="lazy" alt="Detective Hutch's Springtime Killer Case puzzle book cover.">
         <div class="book-body"><span class="tag app">Case 1 in the app</span><h4>The Springtime Killer Case</h4>
         <p>A festival, a poisoned bloom, and a killer hiding in plain sight. Where Detective Hutch's story begins.</p>
-        <span class="go">On Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
+        <span class="go">Paperback on Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
 
-      <a class="book" href="https://www.amazon.com/Detective-Hutchs-Murder-Mystery-Puzzle/dp/B0FMQCHG91?tag=cookbook090e-21">
+      <a class="book" href="https://www.amazon.com/Detective-Hutchs-Murder-Mystery-Puzzle/dp/B0FMQCHG91">
         <img class="book-cover" src="assets/book-downtown.jpg" width="500" height="895" loading="lazy" alt="Detective Hutch's Murder Mystery Puzzle: Downtown Killer Case cover.">
         <div class="book-body"><span class="tag">Downtown Killer Case</span><h4>Detective Hutch's Murder Mystery Puzzle</h4>
         <p>Solve the downtown killer case through rhymed riddles in crosswords and answers hidden in word searches.</p>
-        <span class="go">On Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
+        <span class="go">Paperback on Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
 
-      <a class="book" href="https://www.amazon.com/Mystery-Crossword-Searches-Whodunnit-Mysteries/dp/B0FJNPZFNC?tag=cookbook090e-21">
+      <a class="book" href="https://www.amazon.com/Mystery-Crossword-Searches-Whodunnit-Mysteries/dp/B0FJNPZFNC">
         <img class="book-cover" src="assets/book-12cases.jpg" width="500" height="895" loading="lazy" alt="Murder Mystery Puzzle Book — 12 cases of Detective Hutch cover.">
         <div class="book-body"><span class="tag">12 cases</span><h4>Murder Mystery Puzzle Book</h4>
         <p>Rhymed riddles in crossword puzzles and clues in word searches — twelve whodunnit cases of Detective Hutch.</p>
-        <span class="go">On Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
+        <span class="go">Paperback on Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
 
-      <a class="book" href="https://www.amazon.com/Christmas-Puzzle-Book-Challenges-Cryptograms/dp/B0G298CKJG?tag=cookbook090e-21">
+      <a class="book" href="https://www.amazon.com/Christmas-Puzzle-Book-Challenges-Cryptograms/dp/B0G298CKJG">
         <img class="book-cover" src="assets/book-christmas.jpg" width="500" height="895" loading="lazy" alt="The Christmas Puzzle Book: Jewel Thief Mystery cover.">
         <div class="book-body"><span class="tag">Seasonal · 75+ puzzles</span><h4>The Christmas Puzzle Book: Jewel Thief Mystery</h4>
         <p>Cryptograms, word scrambles and crosswords wrapped around a festive heist. Bonus sudoku and mazes.</p>
-        <span class="go">On Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
+        <span class="go">Paperback on Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
 
-      <a class="book" href="https://www.amazon.com/Detective-Puzzle-Book-Adults-Cryptograms/dp/B0G5F2WP1B?tag=cookbook090e-21">
+      <a class="book" href="https://www.amazon.com/Detective-Puzzle-Book-Adults-Cryptograms/dp/B0G5F2WP1B">
         <img class="book-cover" src="assets/book-newyear.jpg" width="500" height="895" loading="lazy" alt="Detective Puzzle Book for Adults — New Year's Eve Murder Mystery cover.">
         <div class="book-body"><span class="tag">New Year's Eve case</span><h4>Detective Puzzle Book for Adults</h4>
         <p>Crack the case of the crimson countdown — a New Year's Eve murder in crosswords, cryptograms and word search.</p>
-        <span class="go">On Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
+        <span class="go">Paperback on Amazon <span class="arr" aria-hidden="true">→</span></span></div></a>
     </div>
-    <p class="assoc-note">As an Amazon Associate, Holiday Publications earns from qualifying purchases.</p>
+    <p class="assoc-note">Amazon links go to Amazon.com.</p>
   </section>
 
   <section class="sec" aria-labelledby="s-studio">
@@ -202,12 +308,12 @@
     <p class="sec-label" style="margin-top:1.9rem">Elsewhere</p>
     <h2 class="sec-title" id="s-studio">More from our studio</h2>
     <div class="explore-wrap">
-      <a class="explore" href="https://publicationsholiday-design.github.io/">Explore all our apps <span class="arr" aria-hidden="true">→</span></a>
+      <a class="explore" href="https://planmytravelapp.com/">Explore all our apps <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="studio">
-      <a class="sib" href="https://publicationsholiday-design.github.io/Planmytravel-site/index.html"><h3>Plan My Travel</h3><p>Day-by-day city itineraries</p></a>
-      <a class="sib" href="https://publicationsholiday-design.github.io/cookbook-site/"><h3>All-in-One Recipes Cookbook</h3><p>700+ recipes</p></a>
-      <a class="sib" href="https://publicationsholiday-design.github.io/numastra-site/"><h3>Numastra</h3><p>Your daily prediction</p></a>
+      <a class="sib" href="https://planmytravelapp.com/Planmytravel-site/index.html"><h3>Plan My Travel</h3><p>Day-by-day city itineraries</p></a>
+      <a class="sib" href="https://planmytravelapp.com/cookbook-site/"><h3>All-in-One Recipes Cookbook</h3><p>700+ recipes</p></a>
+      <a class="sib" href="https://planmytravelapp.com/numastra-site/"><h3>Numastra</h3><p>Your daily prediction</p></a>
     </div>
   </section>
 
